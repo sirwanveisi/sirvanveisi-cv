@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirvan Allahveisi</title>
+<meta name="claude:search" content="A personal portfolio website for a cybersecurity and digital forensics specialist, in Persian, Kurdish Sorani and English. Visitors switch language and light or dark mode and move between pages for experience, education, skills, projects, publications, talks, awards, certifications and contact details. It looks like a dark forensic case file with amber evidence-tag accents, monospace timestamps and a log-style timeline.">
+<link rel="preload" href="fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Plan: a forensic "case file" — ink-dark lab surface, amber evidence-tag accent, cyan signal for live data, mono timestamps; one view per CV section, routed by hash. */
+:root{--bg:#F2F3EF;--surface:#FFFFFF;--raise:#E9EBE5;--line:#D5D9D0;--ink:#101820;--mute:#5B6673;--accent:#A85F00;--accent-ink:#FFFFFF;--signal:#0A6C9E;--glow:rgba(168,95,0,.10);
+--f-fa:"Vazirmatn",Tahoma,sans-serif;--f-en:"Manrope",system-ui,sans-serif;--f-disp-en:"Syne","Manrope",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+html[data-mode="dark"]{--bg:#090D12;--surface:#0F151C;--raise:#151D26;--line:#202B37;--ink:#E7EDF3;--mute:#8693A3;--accent:#FFB224;--accent-ink:#1A1100;--signal:#5CC9FF;--glow:rgba(255,178,36,.08);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-fa);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+html[lang="en"] body{font-family:var(--f-en);line-height:1.65}
+html[lang="fa"] .ckb,html[lang="fa"] .en,html[lang="ckb"] .fa,html[lang="ckb"] .en,html[lang="en"] .fa,html[lang="en"] .ckb,html[lang="en"] .rt,html:not([lang="en"]) .lt{display:none!important}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}html[lang="en"] h1,html[lang="en"] h2{font-family:var(--f-disp-en)}
+a{color:inherit}.mono,.lt{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}.rt{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:8px;display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;color:var(--accent);position:relative}
+.brand .mark::after{content:"";position:absolute;inset:3px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:5px}
+.nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:nowrap}
+.nav a{text-decoration:none;font-size:14px;color:var(--mute);padding:7px 10px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:var(--raise)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--raise);box-shadow:inset 0 -2px 0 var(--accent)}
+.ctrls{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--mute);font:600 12px var(--f-fa);padding:5px 9px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+html[data-mode="dark"] .sun,html[data-mode="light"] .moon{display:none}
+.menu-btn{display:none}
+@media (max-width:1240px){.menu-btn{display:grid}.nav{position:absolute;top:68px;inset-inline:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px 16px;display:none}.nav.open{display:flex}.nav a{padding:11px 12px;font-size:15px}.ctrls{margin-inline-start:auto}}
+@media (max-width:420px){.brand .nm{display:none}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#home"><span class="mark">SA</span><span class="nm"><span class="fa">سیروان اله‌ویسی</span><span class="ckb">سیروان ئەڵڵاوەیسی</span><span class="en">Sirvan Allahveisi</span></span></a>
+  <nav class="nav" id="nav">
+   <a href="#home"><span class="fa">خانه</span><span class="ckb">سەرەکی</span><span class="en">Home</span></a>
+   <a href="#about"><span class="fa">درباره و تحصیلات</span><span class="ckb">دەربارە و خوێندن</span><span class="en">About</span></a>
+   <a href="#experience"><span class="fa">سوابق</span><span class="ckb">ئەزموون</span><span class="en">Experience</span></a>
+   <a href="#skills"><span class="fa">مهارت‌ها</span><span class="ckb">شارەزاییەکان</span><span class="en">Skills</span></a>
+   <a href="#projects"><span class="fa">پروژه‌ها</span><span class="ckb">پڕۆژەکان</span><span class="en">Projects</span></a>
+   <a href="#research"><span class="fa">مقالات و سخنرانی‌ها</span><span class="ckb">وتار و وانەکان</span><span class="en">Research &amp; Talks</span></a>
+   <a href="#honors"><span class="fa">افتخارات و مدارک</span><span class="ckb">خەڵات و بڕوانامە</span><span class="en">Honors</span></a>
+   <a href="#contact"><span class="fa">تماس</span><span class="ckb">پەیوەندی</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="ctrls">
+   <div class="seg" role="group" aria-label="Language">
+    <button type="button" id="lang-fa" data-set-lang="fa" aria-pressed="true">فا</button>
+    <button type="button" id="lang-ckb" data-set-lang="ckb" aria-pressed="false">کو</button>
+    <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+   </div>
+   <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle light or dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+   </button>
+   <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+
+<style>
+main{min-height:70vh}
+.view{display:none;padding:clamp(36px,6vw,72px) 0 80px}
+.view.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;direction:ltr}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent)}
+.sec-head{display:grid;gap:10px;margin-bottom:36px;max-width:720px}
+.sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-.01em}
+html[lang="en"] .sec-head h2{font-weight:800}
+.sec-head p{margin:0;color:var(--mute);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--raise);line-height:1.7}
+.tag.hot{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent);background:var(--glow)}
+.tag.live{border-color:color-mix(in srgb,var(--signal) 50%,transparent);color:var(--signal);background:transparent}
+h3.sub{font-size:13px;font-family:var(--f-mono);letter-spacing:.1em;color:var(--mute);font-weight:500;margin:0 0 14px;direction:ltr;text-align:start;text-transform:uppercase}
+</style>
+<main>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+#hexfield{position:absolute;inset:-40px -20px;width:calc(100% + 40px);height:calc(100% + 80px);z-index:-1;opacity:.55;pointer-events:none;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.hero h1{font-size:clamp(38px,6.4vw,74px);font-weight:900;letter-spacing:-.02em;margin:18px 0 6px}
+html[lang="en"] .hero h1{font-weight:800;letter-spacing:-.03em}
+.hero .role{font-size:clamp(18px,2.2vw,23px);font-weight:500;color:var(--ink);margin:0 0 18px}
+.hero .role b{color:var(--accent);font-weight:700}
+.hero .lede{color:var(--mute);max-width:60ch;margin:0 0 28px;font-size:16.5px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn svg{width:17px;height:17px}
+html[dir="rtl"] .btn .arr{transform:scaleX(-1)}
+.exhibit{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px -40px rgba(0,0,0,.55);margin:0}
+.exhibit .corner{position:absolute;width:22px;height:22px;border:2px solid var(--accent)}
+.exhibit .c1{top:-6px;left:-6px;border-right:0;border-bottom:0;border-top-left-radius:8px}.exhibit .c2{top:-6px;right:-6px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.exhibit .c3{bottom:-6px;left:-6px;border-right:0;border-top:0;border-bottom-left-radius:8px}.exhibit .c4{bottom:-6px;right:-6px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.exhibit .bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11px;color:var(--mute);direction:ltr;margin-bottom:12px;letter-spacing:.06em}
+.exhibit .bar .live{color:var(--signal);display:flex;align-items:center;gap:6px}
+.exhibit .bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--raise)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.05) 3px 4px);pointer-events:none}
+.photo .scan{position:absolute;inset-inline:0;height:28%;top:-30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--signal) 20%,transparent),transparent);animation:scan 4.5s ease-in-out infinite}
+@keyframes scan{to{top:105%}}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:13.5px}
+.meta dt{font-family:var(--f-mono);font-size:11px;color:var(--mute);letter-spacing:.06em;padding-top:3px;direction:ltr;text-align:start}
+.meta dd{margin:0;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,6vw,64px)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--accent)}
+.stat .n{font-family:var(--f-mono);font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;direction:ltr;text-align:start}
+.stat .l{color:var(--mute);font-size:13.5px;margin-top:6px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.path{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s}
+.path:hover{border-color:var(--accent);transform:translateY(-3px)}
+.path .k{font-family:var(--f-mono);font-size:11px;color:var(--accent);direction:ltr;text-align:start}
+.path h3{font-size:18px;font-weight:800}
+.path p{margin:0;color:var(--mute);font-size:14px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.exhibit{max-width:420px}.stats{grid-template-columns:repeat(2,1fr)}.paths{grid-template-columns:1fr}}
+</style>
+<section class="view on" id="v-home" data-view="home">
+ <div class="wrap">
+  <div class="hero">
+   <canvas id="hexfield" aria-hidden="true"></canvas>
+   <div>
+    <span class="eyebrow">Cybersecurity · Digital Forensics</span>
+    <h1><span class="fa">سیروان اله‌ویسی</span><span class="ckb">سیروان ئەڵڵاوەیسی</span><span class="en">Sirvan Allahveisi</span></h1>
+    <p class="role"><span class="fa"><b>کارشناس امنیت سایبری</b> و جرم‌شناسی دیجیتال</span><span class="ckb"><b>پسپۆڕی ئاسایشی سایبەری</b> و تاوانناسیی دیجیتاڵ</span><span class="en"><b>Cybersecurity</b> &amp; Digital Forensics Specialist</span></p>
+    <p class="lede">
+     <span class="fa">متخصص امنیت سایبری با بیش از ۱۵ سال تجربه در امنیت اطلاعات، تست نفوذ، توسعه امن نرم‌افزار، DevOps و زیرساخت سازمانی. فعال در فناوری اطلاعات از ۲۰۰۷ و متخصص امنیت سایبری از ۲۰۱۱؛ با سابقه همکاری با همراه اول، آشنا ایمن، CSIRT کردستان (آپا) و حلال فاند، از محقق امنیتی و سرپرست تیم تست نفوذ تا مدیر فناوری اطلاعات و امنیت شبکه.</span>
+     <span class="ckb">پسپۆڕی ئاسایشی سایبەری بە زیاتر لە ١٥ ساڵ ئەزموون لە ئاسایشی زانیاری، تاقیکردنەوەی دزەکردن، پەرەپێدانی پارێزراوی نەرمەکاڵا، DevOps و ژێرخانی ڕێکخراوەیی. لە ٢٠٠٧ەوە لە بواری IT و لە ٢٠١١ەوە پسپۆڕی ئاسایشی سایبەری؛ بە ئەزموونی کار لەگەڵ MCI، ئاشنا ئیمەن، CSIRTی کوردستان (APA) و حەلال فاند، لە توێژەری ئاسایش و سەرپەرشتیاری تیمی Pentestەوە تا بەڕێوەبەری IT و ئاسایشی تۆڕ.</span>
+     <span class="en">Cybersecurity professional with 15+ years in information security, penetration testing, secure software development, DevOps and enterprise IT. In IT since 2007 and focused on cybersecurity since 2011, with roles at MCI, Ashna Secure, Kurdistan CSIRT (APA) and Halal Fund, from Security Researcher and Pentest Team Lead to IT &amp; Network Security Manager.</span>
+    </p>
+    <div class="btns">
+     <a class="btn pri" href="#experience"><span class="fa">مشاهده سوابق</span><span class="ckb">بینینی ئەزموون</span><span class="en">View experience</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="btn" href="#skills"><span class="fa">مهارت‌ها</span><span class="ckb">شارەزاییەکان</span><span class="en">Skills</span></a>
+     <a class="btn" href="#contact"><span class="fa">ارتباط با من</span><span class="ckb">پەیوەندیم پێوە بکە</span><span class="en">Get in touch</span></a>
+    </div>
+   </div>
+   <figure class="exhibit">
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="bar"><span>EXHIBIT · 01</span><span class="live">AVAILABLE</span></div>
+    <div class="photo"><img src="photo.jpg" alt="Sirvan Allahveisi"><span class="scan"></span></div>
+    <dl class="meta">
+     <dt>BASE</dt><dd><span class="fa">تهران، ایران</span><span class="ckb">تاران، ئێران</span><span class="en">Tehran, Iran</span></dd>
+     <dt>ORG</dt><dd><span class="fa">امن پرداز آژمان</span><span class="ckb">ئەمن‌پەردازی ئاژمان</span><span class="en">Amn Pardaz Azhman</span></dd>
+     <dt>FOCUS</dt><dd><span class="fa">Red Team · فارنزیک · IDS</span><span class="ckb">Red Team · فۆرێنسیک · IDS</span><span class="en">Red Team · Forensics · IDS</span></dd>
+    </dl>
+   </figure>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><div class="n">15+</div><div class="l"><span class="fa">سال تجربه در فناوری اطلاعات و امنیت</span><span class="ckb">ساڵ ئەزموون لە IT و ئاسایش</span><span class="en">Years in IT and security</span></div></div>
+   <div class="stat"><div class="n">2011→</div><div class="l"><span class="fa">تخصص در امنیت سایبری</span><span class="ckb">پسپۆڕی لە ئاسایشی سایبەری</span><span class="en">Specialising in cybersecurity since</span></div></div>
+   <div class="stat"><div class="n">2× #1</div><div class="l"><span class="fa">مقام اول مسابقات ملی مهارت</span><span class="ckb">پلەی یەکەمی پێشبڕکێی نیشتمانیی شارەزایی</span><span class="en">1st place, National Skills Competition</span></div></div>
+   <div class="stat"><div class="n">4</div><div class="l"><span class="fa">مقاله در نشریه تخصصی ویرا</span><span class="ckb">وتار لە گۆڤاری پسپۆڕیی ڤیرا</span><span class="en">Pieces in Vira Cybersecurity Journal</span></div></div>
+  </div>
+
+  <div class="paths">
+   <a class="path" href="#skills"><span class="k">/skills</span><h3><span class="fa">مهارت‌های فنی</span><span class="ckb">شارەزاییە تەکنیکییەکان</span><span class="en">Technical skills</span></h3><p><span class="fa">شبکه و زیرساخت، امنیت سایبری، فارنزیک و مهندسی نرم‌افزار</span><span class="ckb">تۆڕ و ژێرخان، ئاسایشی سایبەری، فۆرێنسیک و ئەندازیاریی نەرمەکاڵا</span><span class="en">Infrastructure, offensive security, forensics and software engineering</span></p></a>
+   <a class="path" href="#projects"><span class="k">/projects</span><h3><span class="fa">پروژه‌ها و پایان‌نامه</span><span class="ckb">پڕۆژەکان و نامەی ماستەر</span><span class="en">Projects &amp; thesis</span></h3><p><span class="fa">ITS-IDS، پلتفرم ابری مربی و سامانه‌های سازمانی</span><span class="ckb">ITS-IDS، پلاتفۆرمی هەوریی مورەبی و سیستەمە ڕێکخراوەییەکان</span><span class="en">ITS-IDS, the Morabi cloud platform and enterprise systems</span></p></a>
+   <a class="path" href="#honors"><span class="k">/honors</span><h3><span class="fa">افتخارات و مدارک</span><span class="ckb">خەڵات و بڕوانامەکان</span><span class="en">Honors &amp; certifications</span></h3><p><span class="fa">مسابقات ملی مهارت، هاروارد CS50، LPIC-1 و IEEE</span><span class="ckb">پێشبڕکێی نیشتمانیی شارەزایی، هارڤارد CS50، LPIC-1 و IEEE</span><span class="en">National Skills Competition, Harvard CS50, LPIC-1, IEEE</span></p></a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.bio p{margin:0 0 14px}.bio p:last-of-type{margin-bottom:0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.fact{padding:12px 14px;border-radius:12px;background:var(--raise);border:1px solid var(--line)}
+.fact .k{font-size:12px;color:var(--mute)}
+.fact .v{font-weight:700;font-size:14.5px}
+.edu{display:grid;gap:16px}
+.edu-item{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.deg{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:13px;background:var(--glow);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.edu-item h4{margin:0;font-size:16.5px;font-weight:800;line-height:1.5}
+.edu-item .org{color:var(--mute);font-size:14px}
+.edu-item .when{font-size:12.5px;color:var(--signal);margin-top:4px}
+.langs{display:grid;gap:16px}
+.lang-row .top-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lang-row b{font-weight:800}
+.lang-row .lvl{font-size:12px;color:var(--mute)}
+.meter{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;direction:ltr}
+.meter i{height:7px;border-radius:2px;background:var(--raise);border:1px solid var(--line)}
+.meter i.f{background:var(--accent);border-color:var(--accent)}
+.meter i.h{background:color-mix(in srgb,var(--accent) 45%,var(--raise));border-color:transparent}
+.stack{display:grid;gap:20px}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-about" data-view="about">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">01 · Profile</span>
+   <h2><span class="fa">درباره من</span><span class="ckb">دەربارەی من</span><span class="en">About me</span></h2>
+   <p><span class="fa">مدیر امنیت سایبری با بیش از ۱۵ سال تجربه؛ فعال در فناوری اطلاعات از ۲۰۰۷ و متمرکز بر امنیت سایبری از ۲۰۱۱.</span><span class="ckb">بەڕێوەبەری ئاسایشی سایبەری بە زیاتر لە ١٥ ساڵ ئەزموون؛ لە ٢٠٠٧ەوە لە بواری IT و لە ٢٠١١ەوە تایبەتمەند لە ئاسایشی سایبەری.</span><span class="en">Cybersecurity manager with 15+ years of experience: in IT since 2007 and focused on cybersecurity since 2011.</span></p>
+  </div>
+  <div class="about-grid">
+   <div class="stack">
+    <div class="card bio">
+     <h3 class="sub">Summary</h3>
+     <p><span class="fa">مدیر امنیت سایبری و متخصص جرم‌شناسی دیجیتال، با سابقه در مرکز تخصصی آپا دانشگاه کردستان، همراه اول، شرکت‌های تخصصی امنیت و سازمان‌های دولتی. تمرکز کارم بر تست نفوذ و Red Team، تحلیل رخداد و فارنزیک، و طراحی و امن‌سازی زیرساخت شبکه است.</span><span class="ckb">بەڕێوەبەری ئاسایشی سایبەری و پسپۆڕی تاوانناسیی دیجیتاڵ، بە ئەزموونی کار لە ناوەندی پسپۆڕیی APAی زانکۆی کوردستان، MCI، کۆمپانیا پسپۆڕەکانی ئاسایش و دامەزراوە حکومییەکان. سەرنجی کارەکەم لەسەر Pentest و Red Team، شیکاریی ڕووداو و فۆرێنسیک، و دیزاین و پارێزراوکردنی ژێرخانی تۆڕە.</span><span class="en">Cybersecurity manager and digital forensics specialist with experience at the University of Kurdistan's APA Center, MCI, specialist security firms and public-sector organisations. My work centres on penetration testing and red teaming, incident analysis and forensics, and designing and hardening network infrastructure.</span></p>
+     <p><span class="fa">امروز مدیر امنیت سایبری شرکت بین‌المللی کارآفرینی و مدیر شرکت امن پرداز آژمان هستم و کارشناسی ارشد مهندسی نرم‌افزار را با پایان‌نامه‌ای درباره تشخیص بلادرنگ حملات سایبری نامحسوس در سامانه‌های حمل‌ونقل هوشمند (ITS-IDS) به پایان رسانده‌ام.</span><span class="ckb">ئێستا بەڕێوەبەری ئاسایشی سایبەریی کۆمپانیای نێودەوڵەتیی کارئافرینی و بەڕێوەبەری ئەمن‌پەردازی ئاژمانم و ماستەری ئەندازیاریی نەرمەکاڵام بە نامەیەک لەسەر دۆزینەوەی ڕاستەوخۆی هێرشە سایبەرییە نادیارەکان لە سیستەمەکانی گواستنەوەی زیرەک (ITS-IDS) تەواو کردووە.</span><span class="en">Today I serve as Cybersecurity Manager at International Entrepreneurship Company and run Amn Pardaz Azhman, and I completed my M.Sc. in software engineering with a thesis on real-time detection of imperceptible cyberattacks in intelligent transportation systems (ITS-IDS).</span></p>
+     <div class="facts">
+      <div class="fact"><div class="k"><span class="fa">وضعیت خدمت سربازی</span><span class="ckb">دۆخی سەربازی</span><span class="en">Military service</span></div><div class="v"><span class="fa">پایان خدمت (۲۲ ماه، امریه تخصصی)</span><span class="ckb">تەواوکراو (٢٢ مانگ، ئەمریەی پسپۆڕی)</span><span class="en">Completed (22 months, specialist placement)</span></div></div>
+      <div class="fact"><div class="k"><span class="fa">محل سکونت</span><span class="ckb">شوێنی نیشتەجێبوون</span><span class="en">Based in</span></div><div class="v"><span class="fa">تهران</span><span class="ckb">تاران</span><span class="en">Tehran, Iran</span></div></div>
+     </div>
+    </div>
+    <div class="card">
+     <h3 class="sub">Languages · CEFR</h3>
+     <div class="langs">
+      <div class="lang-row"><div class="top-row"><b><span class="fa">کوردی</span><span class="ckb">کوردی</span><span class="en">Kurdish</span></b><span class="lvl"><span class="fa">زبان مادری</span><span class="ckb">زمانی دایک</span><span class="en">Native</span></span></div><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+      <div class="lang-row"><div class="top-row"><b><span class="fa">فارسی</span><span class="ckb">فارسی</span><span class="en">Persian</span></b><span class="lvl mono">C2</span></div><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+      <div class="lang-row"><div class="top-row"><b><span class="fa">انگلیسی</span><span class="ckb">ئینگلیزی</span><span class="en">English</span></b><span class="lvl mono">C1 read/listen/write · B1 speak</span></div><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="h"></i></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <h3 class="sub">Education</h3>
+    <div class="edu">
+     <div class="edu-item"><div class="deg">M.Sc</div><div><h4><span class="fa">کارشناسی ارشد مهندسی کامپیوتر – نرم‌افزار</span><span class="ckb">ماستەر لە ئەندازیاریی کۆمپیوتەر – نەرمەکاڵا</span><span class="en">M.Sc. Computer Engineering – Software</span></h4><div class="org"><span class="fa">دانشگاه کردستان، سنندج</span><span class="ckb">زانکۆی کوردستان، سنە</span><span class="en">University of Kurdistan, Sanandaj</span></div></div></div>
+     <div class="edu-item"><div class="deg">B.Sc</div><div><h4><span class="fa">کارشناسی مهندسی کامپیوتر – نرم‌افزار</span><span class="ckb">بەکالۆریۆس لە ئەندازیاریی کۆمپیوتەر – نەرمەکاڵا</span><span class="en">B.Sc. Computer Engineering – Software</span></h4><div class="org"><span class="fa">دانشگاه ملی مهارت کردستان</span><span class="ckb">زانکۆی نیشتمانیی شارەزایی کوردستان</span><span class="en">National University of Skills – Kurdistan</span></div></div></div>
+     <div class="edu-item"><div class="deg">A.Sc</div><div><h4><span class="fa">کاردانی کامپیوتر – نرم‌افزار</span><span class="ckb">دیپلۆمی باڵا لە کۆمپیوتەر – نەرمەکاڵا</span><span class="en">Associate Degree, Computer – Software</span></h4><div class="org"><span class="fa">دانشگاه آزاد اسلامی سنندج، واحد سما</span><span class="ckb">زانکۆی ئازادی ئیسلامیی سنە، لقی سەما</span><span class="en">Islamic Azad University, Sanandaj – SAMA Branch</span></div></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<style>
+.log{position:relative;display:grid;gap:16px;padding-inline-start:34px}
+.log::before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:linear-gradient(var(--accent),var(--line) 30%,var(--line))}
+.entry{position:relative;display:grid;grid-template-columns:200px 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;transition:border-color .2s}
+.entry:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.entry::before{content:"";position:absolute;inset-inline-start:-31px;top:28px;width:14px;height:14px;border-radius:4px;background:var(--bg);border:2px solid var(--mute);transform:rotate(45deg)}
+.entry.now::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px var(--glow)}
+.entry .t{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.entry .t .d{font-size:13px;color:var(--signal)}
+.entry h3{font-size:19px;font-weight:800}
+.entry .org{color:var(--accent);font-weight:600;font-size:15px;margin:2px 0 10px}
+.entry ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
+.entry li::marker{color:var(--accent)}
+.entry.single{grid-template-columns:1fr}
+.side-h{margin:44px 0 16px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini .card{padding:18px 20px}
+.mini h4{margin:0 0 4px;font-size:16px;font-weight:800;line-height:1.5}
+.mini .org{color:var(--mute);font-size:14px}
+.mini .d{font-size:12.5px;color:var(--signal);margin-top:6px;display:block}
+@media (max-width:760px){.entry{grid-template-columns:1fr;gap:8px}.entry .t{flex-direction:row;flex-wrap:wrap}.log{padding-inline-start:26px}.entry::before{inset-inline-start:-23px}.log::before{inset-inline-start:5px}.mini{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-experience" data-view="experience">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">02 · Incident log</span>
+   <h2><span class="fa">سوابق کاری</span><span class="ckb">ئەزموونی کار</span><span class="en">Work experience</span></h2>
+   <p><span class="fa">سوابق رسمی، استخدامی و حرفه‌ای، از جدیدترین به قدیمی‌ترین.</span><span class="ckb">ئەزموونی فەرمی، دامەزراندن و پیشەیی، لە نوێترینەوە بۆ کۆنترین.</span><span class="en">Official and professional roles, newest first.</span></p>
+  </div>
+  <div class="log">
+      <article class="entry now"><div class="t"><span class="tag live"><span class="fa">در حال انجام</span><span class="ckb">بەردەوامە</span><span class="en">Current</span></span></div>
+    <div><h3><span class="fa">مدیر امنیت سایبری</span><span class="ckb">بەڕێوەبەری ئاسایشی سایبەری</span><span class="en">Cybersecurity Manager</span></h3><div class="org"><span class="fa">هلدینگ بین‌المللی کارآفرینی</span><span class="ckb">هۆڵدینگی نێودەوڵەتیی کارئافرینی</span><span class="en">International Entrepreneurship Holding</span></div>
+    <ul><li><span class="fa">شرکت خصوصی</span><span class="ckb">کۆمپانیای تایبەت</span><span class="en">Private company</span></li></ul></div></article>
+
+<article class="entry now"><div class="t"><span class="tag live"><span class="fa">در حال انجام</span><span class="ckb">بەردەوامە</span><span class="en">Current</span></span></div>
+    <div><h3><span class="fa">مشاور فناوری اطلاعات، امنیت و هوشمندسازی</span><span class="ckb">ڕاوێژکاری تەکنەلۆژیای زانیاری، ئاسایش و زیرەکسازی</span><span class="en">IT, Security &amp; Digital Transformation Consultant</span></h3><div class="org"><span class="fa">صندوق بیمه اجتماعی کشاورزان، روستائیان و عشایر کشور</span><span class="ckb">سندوقی بیمەی کۆمەڵایەتیی جووتیاران، گوندنشینان و کۆچەرانی وڵات</span><span class="en">National Social Insurance Fund for Farmers, Villagers and Nomads</span></div>
+    <ul><li><span class="fa">وزارت تعاون، کار و رفاه اجتماعی</span><span class="ckb">وەزارەتی هاوکاری، کار و خۆشگوزەرانیی کۆمەڵایەتی</span><span class="en">Ministry of Cooperatives, Labour and Social Welfare</span></li></ul></div></article>
+
+   <article class="entry now"><div class="t"><span class="tag hot"><span class="fa">بنیان‌گذار</span><span class="ckb">دامەزرێنەر</span><span class="en">Founder</span></span></div>
+    <div><h3><span class="fa">مؤسس و مدیرعامل</span><span class="ckb">دامەزرێنەر و بەڕێوەبەری گشتی</span><span class="en">Founder &amp; CEO</span></h3><div class="org"><span class="fa">شرکت امن پرداز آژمان</span><span class="ckb">کۆمپانیای ئەمن‌پەردازی ئاژمان</span><span class="en">Amn Pardaz Azhman</span></div>
+    <ul><li><span class="fa">واحد فناور دوره رشد پارک علم و فناوری</span><span class="ckb">یەکەی تەکنەلۆژیی قۆناغی گەشەی پارکی زانست و تەکنەلۆژیا</span><span class="en">Technology unit in the growth programme of the Science and Technology Park</span></li></ul></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">امریه</span><span class="ckb">ئەمریە</span><span class="en">Service placement</span></span><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div><div><h3><span class="fa">کارشناس مسئول فناوری اطلاعات</span><span class="ckb">پسپۆڕی بەرپرسی تەکنەلۆژیای زانیاری</span><span class="en">Senior IT Officer</span></h3><div class="org"><span class="fa">اداره کل دولتی استان کردستان</span><span class="ckb">فەرمانگەی گشتیی حکومیی پارێزگای کوردستان</span><span class="en">Kurdistan Province General Government Office</span></div></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div>
+    <div><h3><span class="fa">کارشناس امنیت سایبری (تست نفوذ)</span><span class="ckb">پسپۆڕی ئاسایشی سایبەری (Pentest)</span><span class="en">Cybersecurity Specialist (Penetration Testing)</span></h3><div class="org"><span class="fa">شرکت آشنا ایمن</span><span class="ckb">کۆمپانیای ئاشنا ئیمەن</span><span class="en">Ashna Secure</span></div></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div>
+    <div><h3><span class="fa">مشاور امنیتی، مسئول امن‌سازی و مدیر سرور</span><span class="ckb">ڕاوێژکاری ئاسایش، بەرپرسی پارێزراوکردن و بەڕێوەبەری سێرڤەر</span><span class="en">Security Consultant, Hardening Lead &amp; Server Manager</span></h3><div class="org"><span class="fa">پلتفرم سرمایه‌گذاری حلال فاند</span><span class="ckb">پلاتفۆرمی وەبەرهێنانی حەلال فاند</span><span class="en">HalalFund investment platform</span></div></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div>
+    <div><h3><span class="fa">مهندس DevOps</span><span class="ckb">ئەندازیاری DevOps</span><span class="en">DevOps Engineer</span></h3><div class="org"><span class="fa">همراه اول – آکادمی همراه اول</span><span class="ckb">کۆمپانیای پەیوەندییە مۆبایلییەکانی ئێران (MCI) – ئەکادیمیای MCI</span><span class="en">Mobile Communications Company of Iran (MCI) – MCI Academy</span></div></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div>
+    <div><h3><span class="fa">کارشناس امنیت سایبری</span><span class="ckb">پسپۆڕی ئاسایشی سایبەری</span><span class="en">Cybersecurity Specialist</span></h3><div class="org"><span class="fa">مرکز تخصصی آپا دانشگاه کردستان</span><span class="ckb">ناوەندی پسپۆڕیی APAی زانکۆی کوردستان</span><span class="en">APA Center, University of Kurdistan</span></div></div></article>
+
+   <article class="entry"><div class="t"><span class="tag"><span class="fa">پایان‌یافته</span><span class="ckb">تەواوبووە</span><span class="en">Ended</span></span></div>
+    <div><h3><span class="fa">مسئول واحد توسعه وب و برنامه‌نویس ارشد</span><span class="ckb">بەرپرسی یەکەی پەرەپێدانی وێب و بەرنامەنووسی باڵا</span><span class="en">Head of Web Development &amp; Senior Programmer</span></h3><div class="org"><span class="fa">شرکت هولدینگ آرارات سنندج</span><span class="ckb">کۆمپانیای هۆڵدینگی ئارارات، سنە</span><span class="en">Ararat Holding, Sanandaj</span></div></div></article>
+  </div>
+
+  <h3 class="sub side-h">Associations</h3>
+  <div class="mini">
+   <div class="card"><h4><span class="fa">عضو انجمن علمی مهندسی کامپیوتر</span><span class="ckb">ئەندامی کۆمەڵەی زانستیی ئەندازیاریی کۆمپیوتەر</span><span class="en">Member, Computer Engineering Scientific Association</span></h4><div class="org"><span class="fa">دانشگاه کردستان</span><span class="ckb">زانکۆی کوردستان</span><span class="en">University of Kurdistan</span></div></div>
+   <div class="card"><h4><span class="fa">نایب‌رئیس انجمن برق و کامپیوتر (IEEE)</span><span class="ckb">جێگری سەرۆکی کۆمەڵەی کارەبا و کۆمپیوتەر (IEEE)</span><span class="en">Vice President, IEEE Student Branch</span></h4><div class="org"><span class="fa">شاخه دانشگاه فنی و حرفه‌ای کردستان</span><span class="ckb">لقی زانکۆی تەکنیکی و پیشەیی کوردستان</span><span class="en">Technical and Vocational University of Kurdistan</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<style>
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.sk{display:flex;flex-direction:column;gap:14px}
+.sk-head{display:flex;align-items:center;gap:14px}
+.sk-head .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--glow);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);flex:none}
+.sk-head .ic svg{width:22px;height:22px}
+.sk-head h3{font-size:19px;font-weight:800}
+.sk-head .en-k{font-family:var(--f-mono);font-size:11px;color:var(--mute);letter-spacing:.06em;direction:ltr;display:block}
+.sk ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+.sk li::marker{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px dashed var(--line);margin-top:auto}
+.chips .tag{font-family:var(--f-mono);font-size:11.5px;direction:ltr}
+@media (max-width:860px){.skill-grid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-skills" data-view="skills">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">03 · Toolkit</span>
+   <h2><span class="fa">مهارت‌ها</span><span class="ckb">شارەزاییەکان</span><span class="en">Skills</span></h2>
+   <p><span class="fa">چهار حوزه‌ای که هر روز با آن‌ها کار می‌کنم؛ از زیرساخت تا حمله، تحلیل رخداد و کد.</span><span class="ckb">چوار بوار کە ڕۆژانە کاری لەسەر دەکەم؛ لە ژێرخانەوە تا هێرش، شیکاریی ڕووداو و کۆد.</span><span class="en">The four areas I work in every day, from infrastructure to offence, incident analysis and code.</span></p>
+  </div>
+  <div class="skill-grid">
+   <article class="card sk">
+    <div class="sk-head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg></span><div><h3><span class="fa">امنیت سایبری</span><span class="ckb">ئاسایشی سایبەری</span><span class="en">Cyber security</span></h3><span class="en-k">OFFENSIVE · RED TEAM</span></div></div>
+    <ul>
+     <li><span class="fa">تجربه عملی در پروژه‌های واقعی Pentest و Red Team</span><span class="ckb">ئەزموونی کردەیی لە پڕۆژە ڕاستەقینەکانی Pentest و Red Team</span><span class="en">Hands-on experience in real-world pentest and red-team engagements</span></li>
+     <li><span class="fa">شبیه‌سازی حملات واقعی (APT-like)</span><span class="ckb">لاساییکردنەوەی هێرشی ڕاستەقینە (APT-like)</span><span class="en">Realistic APT-like attack simulation</span></li>
+     <li><span class="fa">شناسایی و بهره‌برداری از Misconfigurationها و Credentialها</span><span class="ckb">دۆزینەوە و بەکارهێنانی Misconfiguration و Credentialەکان</span><span class="en">Finding and exploiting misconfigurations and credentials</span></li>
+     <li><span class="fa">Bypass کردن EDR/AV و انجام Pivoting در شبکه</span><span class="ckb">تێپەڕاندنی EDR/AV و Pivoting لە تۆڕدا</span><span class="en">EDR/AV bypass and network pivoting</span></li>
+     <li><span class="fa">تست نفوذ و شناسایی آسیب‌پذیری به‌صورت دستی و خودکار</span><span class="ckb">تاقیکردنەوەی دزەکردن و دۆزینەوەی لاوازی بە دەستی و خۆکار</span><span class="en">Manual and automated vulnerability discovery</span></li>
+     <li><span class="fa">استانداردهای کدنویسی امن، گزارش‌نویسی، تحلیل آسیب‌پذیری و ارائه راهکار رفع</span><span class="ckb">ستانداردەکانی کۆدنووسینی پارێزراو، ڕاپۆرتنووسین، شیکاریی لاوازی و پێشکەشکردنی چارەسەر</span><span class="en">Secure coding standards, reporting, vulnerability analysis and remediation guidance</span></li>
+     <li><span class="fa">متدولوژی OWASP و تسلط بر پروتکل‌های TCP/IP، SMB، Kerberos و LDAP</span><span class="ckb">میتۆدۆلۆجیای OWASP و شارەزایی لە پرۆتۆکۆلەکانی TCP/IP، SMB، Kerberos و LDAP</span><span class="en">OWASP methodology; TCP/IP, SMB, Kerberos and LDAP</span></li>
+     <li><span class="fa">مسلط به سرفصل‌های CompTIA Network+، Security+، Pentest+، CEH و Web Penetration Testing</span><span class="ckb">شارەزا لە بابەتەکانی CompTIA Network+، Security+، Pentest+، CEH و Web Penetration Testing</span><span class="en">Trained across CompTIA Network+, Security+, PenTest+, CEH and Web Penetration Testing</span></li>
+    </ul>
+    <div class="chips"><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Acunetix</span><span class="tag">Netsparker</span><span class="tag">Shell</span><span class="tag">Python</span><span class="tag">PHP</span></div>
+   </article>
+
+   <article class="card sk">
+    <div class="sk-head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/><path d="M8 10.5h5M10.5 8v5"/></svg></span><div><h3><span class="fa">جرم‌شناسی سایبری</span><span class="ckb">تاوانناسیی سایبەری</span><span class="en">Computer forensics</span></h3><span class="en-k">DFIR</span></div></div>
+    <ul>
+     <li><span class="fa">فارنزیک سیستم‌عامل ویندوز (RAM، Hard Disk، Process)</span><span class="ckb">فۆرێنسیکی سیستەمی ویندۆز (RAM، Hard Disk، Process)</span><span class="en">Windows forensics: memory, disk and process</span></li>
+     <li><span class="fa">روش‌ها و ابزارهای فارنزیک شبکه و تجهیزات شبکه</span><span class="ckb">ڕێگا و ئامرازەکانی فۆرێنسیکی تۆڕ و ئامێرەکانی تۆڕ</span><span class="en">Network and network-device forensics methods and tools</span></li>
+     <li><span class="fa">بررسی و تحلیل رخدادهای امنیتی و لاگ</span><span class="ckb">لێکۆڵینەوە و شیکاریی ڕووداوە ئاسایشییەکان و لۆگ</span><span class="en">Security incident and log analysis</span></li>
+    </ul>
+    <div class="chips"><span class="tag">Memory</span><span class="tag">Disk</span><span class="tag">Process</span><span class="tag">Network</span><span class="tag">Logs</span><span class="tag">IR</span></div>
+   </article>
+
+   <article class="card sk">
+    <div class="sk-head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span><div><h3><span class="fa">مهندسی شبکه و زیرساخت</span><span class="ckb">ئەندازیاریی تۆڕ و ژێرخان</span><span class="en">Network &amp; infrastructure</span></h3><span class="en-k">SYSADMIN · NETWORK</span></div></div>
+    <ul>
+     <li><span class="fa">تسلط بر لینوکس (Debian و RedHat) و مدیریت سرورهای لینوکسی در سطح LPIC-1</span><span class="ckb">شارەزایی لە لینوکس (Debian و RedHat) و بەڕێوەبردنی سێرڤەری لینوکس لە ئاستی LPIC-1</span><span class="en">Linux (Debian, Red Hat) server administration at LPIC-1 level</span></li>
+     <li><span class="fa">مدیریت و پیکربندی Windows Server، Domain Controller و Active Directory</span><span class="ckb">بەڕێوەبردن و ڕێکخستنی Windows Server، Domain Controller و Active Directory</span><span class="en">Windows Server, domain controllers and Active Directory</span></li>
+     <li><span class="fa">مجازی‌سازی سرور با Hypervisor از نوع Bare Metal (ESXi، Proxmox) و Hosted</span><span class="ckb">مەجازیکردنی سێرڤەر بە Hypervisorی Bare Metal (ESXi، Proxmox) و Hosted</span><span class="en">Server virtualisation with bare-metal (ESXi, Proxmox) and hosted hypervisors</span></li>
+     <li><span class="fa">کار با سخت‌افزارهای شبکه: Hub، Switch، Router، Firewall، VPN و IDS/IPS</span><span class="ckb">کارکردن لەگەڵ ئامێرەکانی تۆڕ: Hub، Switch، Router، Firewall، VPN و IDS/IPS</span><span class="en">Network hardware: hubs, switches, routers, firewalls, VPN and IDS/IPS</span></li>
+     <li><span class="fa">طراحی و راه‌اندازی شبکه‌های داخلی با ابعاد متوسط</span><span class="ckb">دیزاین و دامەزراندنی تۆڕی ناوخۆیی بە قەبارەی مامناوەند</span><span class="en">Designing and deploying mid-size internal networks</span></li>
+    </ul>
+    <div class="chips"><span class="tag">Debian</span><span class="tag">RedHat</span><span class="tag">Windows Server</span><span class="tag">AD</span><span class="tag">ESXi</span><span class="tag">Proxmox</span><span class="tag">VPN</span><span class="tag">IDS/IPS</span></div>
+   </article>
+
+   <article class="card sk">
+    <div class="sk-head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><h3><span class="fa">مهندسی نرم‌افزار</span><span class="ckb">ئەندازیاریی نەرمەکاڵا</span><span class="en">Software engineering</span></h3><span class="en-k">BACKEND · WEB</span></div></div>
+    <ul>
+     <li><span class="fa">برنامه‌نویس ارشد (Senior) PHP، مسلط به Laravel و MySQL/MariaDB</span><span class="ckb">بەرنامەنووسی باڵای (Senior) PHP، شارەزا لە Laravel و MySQL/MariaDB</span><span class="en">Senior PHP developer: Laravel with MySQL/MariaDB</span></li>
+     <li><span class="fa">Python با فریمورک Flask و SQLite</span><span class="ckb">Python لەگەڵ Flask و SQLite</span><span class="en">Python with Flask and SQLite</span></li>
+     <li><span class="fa">Ruby با فریمورک Rails و PostgreSQL</span><span class="ckb">Ruby لەگەڵ Rails و PostgreSQL</span><span class="en">Ruby on Rails with PostgreSQL</span></li>
+     <li><span class="fa">OOP، معماری MVC، رابط‌های پایگاه داده، وب‌سرویس‌ها و پیاده‌سازی پرداخت اینترنتی</span><span class="ckb">OOP، ئەندازەی MVC، ڕووکاری داتابەیس، وێب‌سێرڤیس و جێبەجێکردنی پارەدانی ئینتەرنێتی</span><span class="en">OOP, MVC, database layers, web services and online payment integration</span></li>
+    </ul>
+    <div class="chips"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">REST API</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.proj-feature{display:grid;grid-template-columns:1.4fr 1fr;overflow:hidden;padding:0;margin-bottom:18px}
+.proj-feature .body{padding:30px}
+.proj-feature h3{font-size:clamp(21px,2.4vw,27px);font-weight:900;margin:12px 0}
+.proj-feature p{color:var(--mute);margin:0 0 16px}
+.proj-feature .viz{background:var(--raise);border-inline-start:1px solid var(--line);position:relative;min-height:240px}
+.proj-feature canvas{position:absolute;inset:0;width:100%;height:100%}
+.proj-feature .viz .cap{position:absolute;bottom:12px;inset-inline-start:14px;font-family:var(--f-mono);font-size:11px;color:var(--mute);direction:ltr}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.proj{display:flex;flex-direction:column;gap:10px}
+.proj .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.proj .yr{font-size:12.5px;color:var(--signal);text-align:end}
+.proj .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--raise);border:1px solid var(--line);color:var(--accent);flex:none}
+.proj .ic svg{width:20px;height:20px}
+.proj h3{font-size:18px;font-weight:800}
+.proj p{margin:0;color:var(--mute);font-size:14.5px}
+.proj.star{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+@media (max-width:820px){.proj-feature{grid-template-columns:1fr}.proj-feature .viz{border-inline-start:0;border-top:1px solid var(--line)}.proj-grid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-projects" data-view="projects">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">04 · Builds</span>
+   <h2><span class="fa">پروژه‌ها</span><span class="ckb">پڕۆژەکان</span><span class="en">Projects</span></h2>
+   <p><span class="fa">از پژوهش در امنیت حمل‌ونقل هوشمند تا استارتاپ و سامانه‌های سازمانی.</span><span class="ckb">لە توێژینەوە لە ئاسایشی گواستنەوەی زیرەکەوە تا ستارتئەپ و سیستەمە ڕێکخراوەییەکان.</span><span class="en">From intelligent-transportation security research to a startup and enterprise systems.</span></p>
+  </div>
+  <article class="card proj-feature">
+   <div class="body">
+    <span class="tag hot"><span class="fa">پایان‌نامه کارشناسی ارشد · دفاع‌شده</span><span class="ckb">نامەی ماستەر · بەرگریلێکراو</span><span class="en">Master's thesis · completed</span></span>
+    <h3><span class="fa">تشخیص بلادرنگ حملات سایبری نامحسوس در سامانه‌های حمل‌ونقل هوشمند (ITS-IDS)</span><span class="ckb">دۆزینەوەی ڕاستەوخۆی هێرشە سایبەرییە نادیارەکان لە سیستەمەکانی گواستنەوەی زیرەک (ITS-IDS)</span><span class="en">Real-time Imperceptible Cyberattack Detection in Intelligent Transportation Systems (ITS-IDS)</span></h3>
+    <p><span class="fa">پژوهش کارشناسی ارشد در دانشگاه کردستان درباره شناسایی حملاتی که طوری طراحی می‌شوند که در ترافیک عادی شبکه خودروها و زیرساخت حمل‌ونقل دیده نشوند، با تمرکز بر تشخیص در لحظه.</span><span class="ckb">توێژینەوەی ماستەر لە زانکۆی کوردستان دەربارەی دۆزینەوەی ئەو هێرشانەی وا دیزاین دەکرێن کە لە هاتووچۆی ئاسایی تۆڕی ئۆتۆمبێل و ژێرخانی گواستنەوەدا نەبینرێن، بە سەرنجدان لە دۆزینەوەی ڕاستەوخۆ.</span><span class="en">M.Sc. research at the University of Kurdistan on catching attacks crafted to blend into normal vehicle and roadside network traffic, with detection that runs in real time.</span></p>
+    <span style="font-size:13px;color:var(--signal)"><span class="rt">۱۴۰۳ — ۱۴۰۵</span><span class="lt">2024 — 2026</span></span>
+   </div>
+   <div class="viz"><canvas id="ids-viz" aria-hidden="true"></canvas><span class="cap">ITS traffic · anomaly flags (illustrative)</span></div>
+  </article>
+  <div class="proj-grid">
+   <article class="card proj star"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span><span class="yr"><span class="rt">رونمایی ۱۴۰۴/۰۹</span><span class="lt">Launched 2025.11</span></span></div>
+    <h3><span class="fa">پلتفرم ابری مربی</span><span class="ckb">پلاتفۆرمی هەوریی مورەبی</span><span class="en">Morabi cloud platform</span> <span class="mono" style="font-size:13px;color:var(--mute);font-weight:500">morabi.app</span></h3><p><span class="fa">بنیان‌گذار؛ استارتاپ بومی مدیریت ورزشی کشور برای باشگاه‌ها و اماکن ورزشی</span><span class="ckb">دامەزرێنەر؛ ستارتئەپێکی ناوخۆیی بۆ بەڕێوەبردنی وەرزش، یانە و شوێنە وەرزشییەکان</span><span class="en">Founder of a home-grown sports management startup for clubs and facilities</span></p></article>
+   <article class="card proj"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 14.5c1.3.8 2.1 2.4 2.5 4.5"/></svg></span><span class="yr"><span class="rt">۱۴۰۰/۰۶</span><span class="lt">2021.09</span></span></div>
+    <h3><span class="fa">سیستم مدیریت منابع انسانی</span><span class="ckb">سیستەمی بەڕێوەبردنی سەرچاوە مرۆییەکان</span><span class="en">HR management system</span></h3><p><span class="fa">سیستم تحت وب مدیریت منابع انسانی برای آکادمی همراه اول</span><span class="ckb">سیستەمی وێبی بەڕێوەبردنی سەرچاوە مرۆییەکان بۆ ئەکادیمیای MCI</span><span class="en">Web-based HR management system for the MCI Academy</span></p></article>
+   <article class="card proj"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="yr"><span class="rt">۱۳۹۹/۱۰</span><span class="lt">2021.01</span></span></div>
+    <h3><span class="fa">حسابیار</span><span class="ckb">حیسابیار</span><span class="en">HesabYar</span></h3><p><span class="fa">سیستم مدیریت مالی و حسابداری</span><span class="ckb">سیستەمی بەڕێوەبردنی دارایی و ژمێریاری</span><span class="en">Financial and accounting management system</span></p></article>
+   <article class="card proj"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="yr"><span class="rt">۱۳۹۸/۰۶</span><span class="lt">2019.08</span></span></div>
+    <h3><span class="fa">امن‌نگار ویرا</span><span class="ckb">ئەمن‌نیگار ڤیرا</span><span class="en">AmnNegar Vira</span></h3><p><span class="fa">سامانه نگارش گزارش آسیب‌پذیری، با مشارکت مرکز ماهر</span><span class="ckb">سیستەمی نووسینی ڕاپۆرتی لاوازی، بە هاوبەشیی ناوەندی ماهێر</span><span class="en">Vulnerability report writing system, built with the MAHER Center</span></p></article>
+   <article class="card proj"><div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="yr"><span class="rt">۱۳۹۳/۱۰</span><span class="lt">2015.01</span></span></div>
+    <h3><span class="fa">کمک مربی</span><span class="ckb">کۆمەکی مورەبی</span><span class="en">Komak Morabi</span></h3><p><span class="fa">سیستم هوشمند مدیریت باشگاه و اماکن ورزشی</span><span class="ckb">سیستەمی زیرەکی بەڕێوەبردنی یانە و شوێنە وەرزشییەکان</span><span class="en">Smart club and sports-facility management system</span></p></article>
+  </div>
+ </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.pub{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.pub:last-child{border-bottom:0;padding-bottom:0}.pub:first-child{padding-top:0}
+.pub .no{font-family:var(--f-mono);font-size:11px;color:var(--accent);padding-top:4px;text-align:center;line-height:1.3;min-width:40px}
+.pub .no b{display:block;font-size:20px;font-weight:600}
+.pub h4{margin:0 0 4px;font-size:16px;font-weight:700;line-height:1.55}
+.pub .src{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.talk{padding:18px;border-radius:12px;background:var(--raise);border:1px solid var(--line)}
+.talk+.talk{margin-top:12px}
+.talk .d{font-size:12.5px;color:var(--signal)}
+.talk h4{margin:4px 0;font-size:16px;font-weight:800}
+.talk .where{font-size:13.5px;color:var(--accent);font-weight:600}
+.talk p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-research" data-view="research">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">05 · Knowledge base</span>
+   <h2><span class="fa">مقالات و سخنرانی‌ها</span><span class="ckb">وتار و وانەکان</span><span class="en">Publications &amp; talks</span></h2>
+   <p><span class="fa">انتقال دانش امنیت به توسعه‌دهندگان، مدیران فناوری اطلاعات و سازمان‌های دولتی.</span><span class="ckb">گواستنەوەی زانیاریی ئاسایش بۆ پەرەپێدەران، بەڕێوەبەرانی IT و دامەزراوە حکومییەکان.</span><span class="en">Sharing security knowledge with developers, IT managers and government organisations.</span></p>
+  </div>
+  <div class="two">
+   <div class="card">
+    <h3 class="sub">Vira · APA Center journal</h3>
+    <div class="pub"><span class="no">ISSUE<b>05</b></span><div><h4><span class="fa">کدنویسی امن PHP – اعتبارسنجی و فیلتر داده‌های ورودی کاربر – جلوگیری از حملات XSS</span><span class="ckb">کۆدنووسینی پارێزراوی PHP – پشکنین و پاڵاوتنی داتای داخڵکراوی بەکارهێنەر – ڕێگری لە هێرشی XSS</span><span class="en">Secure PHP Coding: Validating and Filtering User Input to Prevent XSS Attacks</span></h4><div class="src"><span class="tag"><span class="fa">مقاله</span><span class="ckb">وتار</span><span class="en">Article</span></span><span><span class="fa">بهار ۱۳۹۹</span><span class="ckb">بەهاری ١٣٩٩</span><span class="en">Spring 2020</span></span></div></div></div>
+    <div class="pub"><span class="no">ISSUE<b>04</b></span><div><h4><span class="fa">کدنویسی امن PHP – جلوگیری از حملات تزریق کد (SQL Injection) با متد PDO</span><span class="ckb">کۆدنووسینی پارێزراوی PHP – ڕێگری لە هێرشی SQL Injection بە ڕێگای PDO</span><span class="en">Secure PHP Coding: Preventing SQL Injection with PDO</span></h4><div class="src"><span class="tag"><span class="fa">مقاله</span><span class="ckb">وتار</span><span class="en">Article</span></span><span><span class="fa">زمستان ۱۳۹۸</span><span class="ckb">زستانی ١٣٩٨</span><span class="en">Winter 2020</span></span></div></div></div>
+    <div class="pub"><span class="no">ISSUE<b>03</b></span><div><h4><span class="fa">گزارشی از ۱۰ مورد از خطرناک‌ترین باج‌افزارهای سال ۲۰۱۹</span><span class="ckb">ڕاپۆرتێک لەسەر ١٠ لە مەترسیدارترین ڕانسەموێرەکانی ساڵی ٢٠١٩</span><span class="en">Report on 10 of the Most Dangerous Ransomware Threats of 2019</span></h4><div class="src"><span class="tag"><span class="fa">گزارش</span><span class="ckb">ڕاپۆرت</span><span class="en">Report</span></span><span><span class="fa">پاییز ۱۳۹۸</span><span class="ckb">پاییزی ١٣٩٨</span><span class="en">Autumn 2019</span></span></div></div></div>
+    <div class="pub"><span class="no">ISSUE<b>03</b></span><div><h4><span class="fa">معرفی ابزار The Harvester جهت جمع‌آوری اطلاعات سازمان‌ها</span><span class="ckb">ناساندنی ئامرازی The Harvester بۆ کۆکردنەوەی زانیاریی ڕێکخراوەکان</span><span class="en">Introducing TheHarvester for Organisational Information Gathering</span></h4><div class="src"><span class="tag"><span class="fa">آموزشی</span><span class="ckb">فێرکاری</span><span class="en">Tutorial</span></span><span><span class="fa">پاییز ۱۳۹۸</span><span class="ckb">پاییزی ١٣٩٨</span><span class="en">Autumn 2019</span></span></div></div></div>
+   </div>
+   <div class="card">
+    <h3 class="sub">Talks &amp; seminars</h3>
+    <div class="talk"><span class="d"><span class="rt">۱۴۰۳/۰۲/۳۰</span><span class="lt">2024.05.19</span></span><h4><span class="fa">کارگاه آموزشی الزامات امنیت سایبری</span><span class="ckb">وۆرکشۆپی فێرکاریی پێداویستییەکانی ئاسایشی سایبەری</span><span class="en">Cybersecurity Requirements Workshop</span></h4><div class="where"><span class="fa">اداره دولتی</span><span class="ckb">فەرمانگەی حکومی</span><span class="en">Government office</span></div></div>
+    <div class="talk"><span class="d"><span class="rt">۱۳۹۸/۰۹/۳۰</span><span class="lt">2019.12.21</span></span><h4><span class="fa">سپر امنیتی شبکه ملی اطلاعات (دژفا)</span><span class="ckb">قەڵغانی ئاسایشی تۆڕی نیشتمانیی زانیاری (دژفا)</span><span class="en">Security Shield of the National Information Network (DEZHFA)</span></h4><div class="where"><span class="fa">مرکز آپا کردستان</span><span class="ckb">ناوەندی APAی کوردستان</span><span class="en">APA Center of Kurdistan</span></div><p><span class="fa">ارائه تخصصی و خصوصی درباره اجزا و زیرسامانه‌های دژفا و عملکرد آن‌ها در حفظ امنیت اطلاعات و زیرساخت‌های دیجیتال کشور، برای کارشناسان و ریاست مرکز آپا کردستان.</span><span class="ckb">پێشکەشکردنی پسپۆڕانە و تایبەت دەربارەی پێکهاتە و ژێرسیستەمەکانی دژفا و ڕۆڵیان لە پاراستنی ئاسایشی زانیاری و ژێرخانە دیجیتاڵییەکانی وڵات، بۆ پسپۆڕان و سەرۆکایەتیی ناوەندی APAی کوردستان.</span><span class="en">Private specialist briefing on DEZHFA's components and subsystems and their role in protecting national information and digital infrastructure, for the experts and head of the APA Center of Kurdistan.</span></p></div>
+    <div class="talk"><span class="d"><span class="rt">۱۳۹۸/۰۶/۱۳</span><span class="lt">2019.09.04</span></span><h4><span class="fa">سمینار الزامات امنیت سایبری در ادارات دولتی استان کردستان</span><span class="ckb">سیمیناری پێداویستییەکانی ئاسایشی سایبەری لە فەرمانگە حکومییەکانی پارێزگای کوردستان</span><span class="en">Cybersecurity Requirements Seminar for Kurdistan Government Offices</span></h4><p><span class="fa">ارائه کارگاه «امنیت در شبکه‌های بی‌سیم محلی» برای مدیران و کارشناسان فناوری اطلاعات ادارات و سازمان‌های استان.</span><span class="ckb">پێشکەشکردنی وۆرکشۆپی «ئاسایش لە تۆڕە بێتەلە ناوخۆییەکان» بۆ بەڕێوەبەران و پسپۆڕانی IT لە فەرمانگە و ڕێکخراوەکانی پارێزگا.</span><span class="en">Ran the workshop "Security in Wireless Local Networks" for IT managers and specialists across the province's offices.</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ HONORS ============ -->
+<style>
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.award{padding:22px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.award .medal{font-family:var(--f-mono);font-size:30px;font-weight:600;color:var(--accent);line-height:1;direction:ltr;text-align:start}
+.award .medal small{font-size:13px;color:var(--mute);margin-inline-start:4px}
+.award h4{margin:12px 0 6px;font-size:15.5px;font-weight:800;line-height:1.55}
+.award .src{font-size:13px;color:var(--mute)}
+.award .d{font-size:12px;color:var(--signal);margin-top:8px;display:block}
+.award.gold{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:linear-gradient(160deg,var(--glow),var(--surface) 55%)}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cert{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.cert .seal{width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--accent);display:grid;place-items:center;font-family:var(--f-mono);font-size:10px;color:var(--accent);font-weight:600}
+.cert h4{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.5}
+.cert .src{font-size:13px;color:var(--mute)}
+@media (max-width:1100px){.awards,.certs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.awards,.certs{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-honors" data-view="honors">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">06 · Credentials</span>
+   <h2><span class="fa">افتخارات و مدارک</span><span class="ckb">خەڵات و بڕوانامەکان</span><span class="en">Honors &amp; certifications</span></h2>
+  </div>
+  <h3 class="sub">Honours &amp; awards</h3>
+  <div class="awards">
+   <div class="award gold"><div class="medal">#1<small>19th</small></div><h4><span class="fa">مقام اول نوزدهمین دوره مسابقات ملی مهارت – امنیت سایبری</span><span class="ckb">پلەی یەکەمی نۆزدەهەمین خولی پێشبڕکێی نیشتمانیی شارەزایی – ئاسایشی سایبەری</span><span class="en">1st Place, 19th National Skills Competition – Cybersecurity</span></h4><span class="d"><span class="rt">۱۴۰۰/۰۳/۱۷</span><span class="lt">2021.06.07</span></span></div>
+   <div class="award gold"><div class="medal">#1<small>19th</small></div><h4><span class="fa">مقام اول نوزدهمین دوره مسابقات ملی مهارت – فناوری‌های وب</span><span class="ckb">پلەی یەکەمی نۆزدەهەمین خولی پێشبڕکێی نیشتمانیی شارەزایی – تەکنەلۆژیاکانی وێب</span><span class="en">1st Place, 19th National Skills Competition – Web Technologies</span></h4><span class="d"><span class="rt">۱۴۰۰/۰۳/۱۷</span><span class="lt">2021.06.07</span></span></div>
+   <div class="award"><div class="medal">★</div><h4><span class="fa">تیم برگزیده سومین دوره مسابقات ملی نبرد اپلیکیشن‌ها</span><span class="ckb">تیمی هەڵبژێردراوی سێیەمین خولی پێشبڕکێی نیشتمانیی شەڕی ئەپەکان</span><span class="en">Selected Team, 3rd National Application Battle</span></h4><span class="d"><span class="rt">۱۴۰۰/۰۱/۲۶</span><span class="lt">2021.04.15</span></span></div>
+   <div class="award"><div class="medal">★</div><h4><span class="fa">دانشجوی نمونه و پژوهشگر برتر</span><span class="ckb">خوێندکاری نموونەیی و باشترین توێژەر</span><span class="en">Outstanding Student and Top Researcher</span></h4><div class="src"><span class="fa">دانشگاه فنی و حرفه‌ای استان کردستان، مقطع کارشناسی</span><span class="ckb">زانکۆی تەکنیکی و پیشەیی پارێزگای کوردستان، قۆناغی بەکالۆریۆس</span><span class="en">Technical and Vocational University of Kurdistan, bachelor's level</span></div></div>
+  </div>
+  <h3 class="sub">Certifications &amp; courses</h3>
+  <div class="certs">
+   <div class="cert"><span class="seal">CS50</span><div><h4>CS50x 2023</h4><div class="src"><span class="fa">علوم کامپیوتر، دانشگاه هاروارد</span><span class="ckb">زانستی کۆمپیوتەر، زانکۆی هارڤارد</span><span class="en">Computer Science, Harvard University</span></div></div></div>
+   <div class="cert"><span class="seal">CS50P</span><div><h4>CS50P 2023</h4><div class="src"><span class="fa">برنامه‌نویسی پایتون، دانشگاه هاروارد</span><span class="ckb">بەرنامەنووسیی پایتۆن، زانکۆی هارڤارد</span><span class="en">Programming with Python, Harvard University</span></div></div></div>
+   <div class="cert"><span class="seal">LPIC</span><div><h4>Linux System Administrator – LPIC-1</h4><div class="src">LPI</div></div></div>
+   <div class="cert"><span class="seal">API</span><div><h4><span class="fa">طراحی، تست و پیاده‌سازی API</span><span class="ckb">دیزاین، تاقیکردنەوە و جێبەجێکردنی API</span><span class="en">API Design, Testing &amp; Implementation</span></h4><div class="src"><span class="fa">زیر نظر اساتید و برنامه‌نویسان ارشد همراه اول</span><span class="ckb">لە ژێر چاودێریی مامۆستایان و بەرنامەنووسە باڵاکانی MCI</span><span class="en">Taught by MCI senior engineers</span></div></div></div>
+   <div class="cert"><span class="seal">IEEE</span><div><h4><span class="fa">گواهی عضویت رسمی IEEE</span><span class="ckb">بڕوانامەی ئەندامێتیی فەرمیی IEEE</span><span class="en">IEEE Official Membership</span></h4><div class="src"><span class="fa">انجمن بین‌المللی IEEE، شاخه کامپیوتر</span><span class="ckb">کۆمەڵەی نێودەوڵەتیی IEEE، لقی کۆمپیوتەر</span><span class="en">IEEE Computer Society</span></div></div></div>
+   <div class="cert"><span class="seal">QC</span><div><h4><span class="fa">کیوبیت‌ها و الگوریتم‌های کوانتومی</span><span class="ckb">کیوبیت و ئەلگۆریتمە کوانتەمییەکان</span><span class="en">Qubits &amp; Quantum Algorithms</span></h4><div class="src"><span class="fa">دانشگاه کردستان</span><span class="ckb">زانکۆی کوردستان</span><span class="en">University of Kurdistan</span></div></div></div>
+   <div class="cert"><span class="seal">R&amp;D</span><div><h4><span class="fa">پروپوزال‌نویسی و منبع‌نویسی</span><span class="ckb">نووسینی پڕۆپۆزەڵ و سەرچاوە</span><span class="en">Proposal &amp; Reference Writing</span></h4><div class="src"><span class="fa">دانشگاه کردستان</span><span class="ckb">زانکۆی کوردستان</span><span class="en">University of Kurdistan</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+.contact .big{font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.35;margin:8px 0 14px}
+.contact .big em{font-style:normal;color:var(--accent)}
+.contact p{color:var(--mute);margin:0}
+.ch{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--raise);border:1px solid var(--line)}
+.ch+.ch{margin-top:10px}
+.ch .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--accent)}
+.ch .ic svg{width:19px;height:19px}
+.ch .k{font-size:12px;color:var(--mute)}
+.ch .v{font-weight:600;font-size:15px;word-break:break-all}
+.ch .v a{text-decoration:none}.ch .v a:hover{color:var(--accent)}
+.copy{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 12px;font:600 12.5px var(--f-fa);cursor:pointer;min-width:64px}
+.copy:hover{border-color:var(--accent)}
+.copy.ok{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.ch .v a,.ch .v{white-space:nowrap}
+@media (max-width:560px){.contact .card:last-child{padding:12px}.ch{gap:10px;padding:10px 10px}.ch+.ch{margin-top:8px}.ch .ic{width:34px;height:34px;border-radius:8px}.ch .ic svg{width:16px;height:16px}.ch .k{font-size:11px}.ch .v{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;min-width:0}.ch>div{min-width:0}.copy{padding:5px 8px;min-width:0;font-size:11px;border-radius:7px}}
+</style>
+<section class="view" id="v-contact" data-view="contact">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="eyebrow">07 · Secure channel</span>
+   <h2><span class="fa">تماس</span><span class="ckb">پەیوەندی</span><span class="en">Contact</span></h2>
+  </div>
+  <div class="contact">
+   <div class="card">
+    <p class="big"><span class="fa">برای <em>تست نفوذ</em>، مشاوره امنیت، فارنزیک یا بررسی رخداد، پیام بدهید.</span><span class="ckb">بۆ <em>تاقیکردنەوەی دزەکردن</em>، ڕاوێژی ئاسایش، فۆرێنسیک یان لێکۆڵینەوەی ڕووداو، پەیامم بۆ بنێرە.</span><span class="en">Reach out for <em>penetration testing</em>, security consulting, forensics or incident investigation.</span></p>
+    <p><span class="fa">پاسخ‌گویی به فارسی، کوردی و انگلیسی. مستقر در تهران و آماده همکاری حضوری و دورکاری.</span><span class="ckb">وەڵامدانەوە بە فارسی، کوردی و ئینگلیزی. نیشتەجێی تاران و ئامادەی هاوکاریی ڕووبەڕوو و لە دوورەوە.</span><span class="en">I reply in Persian, Kurdish and English. Based in Tehran, open to on-site and remote work.</span></p>
+   </div>
+   <div class="card">
+    <div class="ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><div class="k"><span class="fa">ایمیل</span><span class="ckb">ئیمەیڵ</span><span class="en">Email</span></div><div class="v mono"><a href="#contact" id="mail-link" data-u="sirwanveisi" data-d="gmail.com">sirwanveisi [at] gmail.com</a></div></div><button type="button" class="copy" id="copy-email" data-copy-mail="sirwanveisi[at]gmail.com"><span class="fa">کپی</span><span class="ckb">کۆپی</span><span class="en">Copy</span></button></div>
+    <div class="ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><div><div class="k">LinkedIn</div><div class="v mono"><a href="https://linkedin.com/in/sirwanav" target="_blank" rel="noopener">linkedin.com/in/sirwanav</a></div></div><button type="button" class="copy" id="copy-li" data-copy="https://linkedin.com/in/sirwanav"><span class="fa">کپی</span><span class="ckb">کۆپی</span><span class="en">Copy</span></button></div>
+    <div class="ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6.1 1.3 5 1.6 5 1.6a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.5 8.6c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.4V21"/></svg></span><div><div class="k">GitHub</div><div class="v mono"><a href="https://github.com/sirwanveisi" target="_blank" rel="noopener">github.com/sirwanveisi</a></div></div><button type="button" class="copy" id="copy-gh" data-copy="https://github.com/sirwanveisi"><span class="fa">کپی</span><span class="ckb">کۆپی</span><span class="en">Copy</span></button></div>
+    <div class="ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><div class="k"><span class="fa">موقعیت</span><span class="ckb">شوێن</span><span class="en">Location</span></div><div class="v"><span class="fa">تهران، ایران</span><span class="ckb">تاران، ئێران</span><span class="en">Tehran, Iran</span></div></div><span></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span><span class="fa">© ۱۴۰۵ سیروان اله‌ویسی · به‌روزرسانی رزومه: ۱۴۰۵/۱۰/۰۱</span><span class="ckb">© ١٤٠٥ سیروان ئەڵڵاوەیسی · نوێکردنەوەی سیڤی: ١٤٠٥/١٠/٠١</span><span class="en">© 2026 Sirvan Allahveisi · CV updated 2026.12.22</span></span><span class="mono">sha256(trust) · built for the defenders</span></div></footer>
+
+<script>
+(function(){
+ var root=document.documentElement;
+ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+ function setLang(l){root.lang=l;root.dir=(l==="en")?"ltr":"rtl";
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.setLang===l?"true":"false")});
+  var t={fa:"سیروان اله‌ویسی | امنیت سایبری و جرم‌شناسی دیجیتال",ckb:"سیروان ئەڵڵاوەیسی | ئاسایشی سایبەری و تاوانناسیی دیجیتاڵ",en:"Sirvan Allahveisi | Cybersecurity & Digital Forensics"};document.title=t[l];
+  store("sa-lang",l)}
+ document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.setLang)})});
+ var sl=store("sa-lang");setLang(sl==="ckb"||sl==="en"?sl:"fa");
+ function setMode(m){root.setAttribute("data-mode",m);store("sa-mode",m);drawAll()}
+ document.getElementById("theme-btn").addEventListener("click",function(){setMode(root.getAttribute("data-mode")==="dark"?"light":"dark")});
+ if(store("sa-mode")==="light")root.setAttribute("data-mode","light");
+ var nav=document.getElementById("nav"),mb=document.getElementById("menu-btn");
+ mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+ var views=["home","about","experience","skills","projects","research","honors","contact"];
+ function route(){var h=(location.hash||"#home").slice(1);if(views.indexOf(h)<0)h="home";
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.dataset.view===h)});
+  nav.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  nav.classList.remove("open");mb.setAttribute("aria-expanded","false");window.scrollTo(0,0);
+  if(h==="projects")drawIDS()}
+ window.addEventListener("hashchange",route);route();
+ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var done=function(){b.classList.add("ok");setTimeout(function(){b.classList.remove("ok")},1400)};
+  try{navigator.clipboard.writeText(b.dataset.copy).then(done,function(){})}catch(e){}})});
+
+ var ml=document.getElementById("mail-link");if(ml)ml.addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+ml.dataset.u+"\u0040"+ml.dataset.d});
+ document.querySelectorAll("[data-copy-mail]").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.copyMail.replace("[at]","\u0040");
+  try{navigator.clipboard.writeText(t).then(function(){b.classList.add("ok");setTimeout(function(){b.classList.remove("ok")},1400)},function(){})}catch(e){}})});
+ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+ var hex=document.getElementById("hexfield"),hctx=hex.getContext("2d"),cols=[],HCH="0123456789abcdef",fs=13;
+ function sizeHex(){var r=hex.getBoundingClientRect(),d=window.devicePixelRatio||1;hex.width=r.width*d;hex.height=r.height*d;hctx.setTransform(d,0,0,d,0,0);
+  cols=[];for(var x=0;x<r.width;x+=fs*1.6)cols.push({x:x,y:Math.random()*r.height,s:.3+Math.random()*.7})}
+ function drawHex(){var r=hex.getBoundingClientRect();if(!r.width)return;hctx.clearRect(0,0,r.width,r.height);hctx.font=fs+"px JetBrains Mono, monospace";
+  var ink=css("--mute"),acc=css("--accent");
+  cols.forEach(function(c,i){for(var k=0;k<14;k++){var y=(c.y-k*fs*1.4+r.height)%r.height;hctx.globalAlpha=(k===0?.9:.35*(1-k/14));hctx.fillStyle=(k===0&&i%5===0)?acc:ink;hctx.fillText(HCH[(Math.random()*16)|0],c.x,y)}c.y+=c.s*(reduce?0:1.2);if(c.y>r.height)c.y=0});
+  hctx.globalAlpha=1}
+ var last=0;function loop(t){if(t-last>70&&document.getElementById("v-home").classList.contains("on")){drawHex();last=t}if(!reduce)requestAnimationFrame(loop)}
+ function drawIDS(){var cv=document.getElementById("ids-viz");if(!cv)return;var r=cv.getBoundingClientRect();if(!r.width)return;var d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
+  var c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);var w=r.width,h=r.height,pad=20,base=h*.55;
+  c.strokeStyle=css("--line");c.lineWidth=1;for(var g=1;g<5;g++){c.beginPath();c.moveTo(pad,g*h/5);c.lineTo(w-pad,g*h/5);c.stroke()}
+  var pts=[],n=90,seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<n;i++){var v=Math.sin(i/6)*14+Math.sin(i/2.3)*6+(rnd()-.5)*10;if(i===31||i===58||i===74)v+=-34-rnd()*10;pts.push(v)}
+  c.beginPath();pts.forEach(function(v,i){var x=pad+i*(w-2*pad)/(n-1),y=base+v;i?c.lineTo(x,y):c.moveTo(x,y)});
+  c.strokeStyle=css("--signal");c.lineWidth=1.6;c.stroke();
+  c.lineTo(w-pad,h);c.lineTo(pad,h);c.closePath();c.fillStyle=css("--signal");c.globalAlpha=.08;c.fill();c.globalAlpha=1;
+  [31,58,74].forEach(function(i){var x=pad+i*(w-2*pad)/(n-1),y=base+pts[i];c.strokeStyle=css("--accent");c.lineWidth=1.5;c.setLineDash([3,3]);c.beginPath();c.moveTo(x,pad);c.lineTo(x,h-pad);c.stroke();c.setLineDash([]);
+   c.fillStyle=css("--accent");c.beginPath();c.arc(x,y,4.5,0,7);c.fill();c.font="600 10px JetBrains Mono, monospace";c.fillText("ALERT",x+7,pad+10)})}
+ function drawAll(){drawHex();drawIDS()}
+ sizeHex();drawHex();requestAnimationFrame(loop);
+ window.addEventListener("resize",function(){sizeHex();drawAll()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
+})();
+</script>
+</body>
+</html>
